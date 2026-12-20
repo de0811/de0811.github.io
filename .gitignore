@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Next.js build & static export
+.next/
+out/
+
+# Local raw career materials (NEVER commit to public repo)
+raw-data/
+
+# Local AI workspace, directives, and QA artifacts (keep public repo clean)
+docs/
+qa-tests/
+.agents/
+AGENTS.md
+ROADMAP.md
+tsconfig.tsbuildinfo
+
+# Environment & OS files
+.env
+.env.*
+.DS_Store
+Thumbs.db
+*.log

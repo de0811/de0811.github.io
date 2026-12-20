@@ -1,0 +1,104 @@
+@use "../styles/tokens" as *;
+
+.wrapper {
+  min-height: 60dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+.inner {
+  max-width: 480px;
+  width: 100%;
+  text-align: center;
+}
+
+.code {
+  font-size: $text-sm;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  color: $color-accent-text;
+  margin-bottom: 0.75rem;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: $color-ink;
+  margin-bottom: 0.75rem;
+}
+
+.description {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: $color-ink-muted;
+  margin-bottom: 1.75rem;
+}
+
+.actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.primaryLink,
+.secondaryLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 1rem;
+  border-radius: $radius-sm;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    text-decoration: none;
+  }
+}
+
+.primaryLink {
+  background-color: $color-accent;
+  color: $color-accent-contrast;
+  border: 1px solid transparent;
+
+  &:hover {
+    background-color: $color-accent-hover;
+    color: $color-accent-contrast;
+  }
+}
+
+.secondaryLink {
+  background-color: $color-surface;
+  color: $color-ink;
+  border: 1px solid $color-border;
+
+  &:hover {
+    background-color: var(--color-hover-tint, rgba(15, 23, 42, 0.035));
+    border-color: $color-border-strong;
+  }
+}
+
+@media (max-width: $bp-sm) {
+  .title {
+    font-size: 1.25rem;
+  }
+
+  .actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .primaryLink,
+  .secondaryLink {
+    width: 100%;
+    min-height: 44px;
+  }
+}

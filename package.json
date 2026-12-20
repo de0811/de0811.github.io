@@ -1,0 +1,39 @@
+{
+  "name": "dongmin-seo-resume-blog",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/generate-llms-txt.mjs && node scripts/generate-sitemap.mjs && next dev",
+    "build:llms": "node scripts/generate-llms-txt.mjs",
+    "build:sitemap": "node scripts/generate-sitemap.mjs",
+    "build:next": "next build",
+    "build:pdf": "node scripts/generate-pdf.mjs",
+    "build": "npm run lint && npm run typecheck && npm run build:llms && npm run build:sitemap && npm run build:next && npm run build:pdf",
+    "preview": "node scripts/preview-out.mjs",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "marked": "^15.0.7",
+    "mermaid": "^12.4.1",
+    "next": "^15.3.3",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "sanitize-html": "^2.18.2",
+    "shiki": "^4.6.1"
+  },
+  "devDependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@types/sanitize-html": "^2.16.2",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^15.5.29",
+    "playwright": "^1.52.0",
+    "pretendard": "^1.3.9",
+    "sass": "^1.89.0",
+    "typescript": "^5.8.3"
+  }
+}

@@ -1,0 +1,695 @@
+@use "../styles/tokens" as *;
+
+.section {
+  margin-top: 5.5rem;
+  padding-top: 1.75rem;
+  border-top: 2px solid $color-border-strong;
+
+  @media (max-width: $bp-md) {
+    margin-top: 3.75rem;
+    padding-top: 1.35rem;
+  }
+
+  @media print {
+    margin-top: 0.95rem;
+    padding-top: 0.45rem;
+    border-top-width: 1.5px;
+  }
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  padding-bottom: 0;
+  border-bottom: 0;
+  margin-bottom: 1.5rem;
+
+  @media print {
+    margin-bottom: 0.4rem;
+  }
+}
+
+.sectionNum {
+  color: $color-accent-text;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  margin-right: 0.5rem;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: $lh-heading;
+  letter-spacing: -0.025em;
+  color: $color-ink;
+
+  @media (max-width: $bp-md) {
+    font-size: $text-m-h2;
+  }
+
+  @media print {
+    font-size: 1.15rem;
+  }
+}
+
+.playBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0 0.85rem;
+  border: 1px solid $color-border-strong;
+  border-radius: $radius-sm;
+  background-color: $color-surface;
+  color: $color-ink;
+  font-size: $text-xs;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    border-color: $color-accent;
+    color: $color-accent-text;
+    background-color: $color-accent-soft;
+  }
+
+  &[aria-pressed="true"] {
+    border-color: $color-accent;
+    background-color: $color-accent-soft;
+    color: $color-accent-text;
+  }
+}
+
+.timelineBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.9rem;
+
+  @media (max-width: $bp-md) {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+    position: sticky;
+    top: $header-height;
+    z-index: 20;
+    background-color: $color-bg;
+  }
+}
+
+.milestoneBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 0.85rem;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+  background-color: $color-surface;
+  color: $color-ink-secondary;
+  font-size: $text-xs;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    border-color: $color-border-strong;
+    color: $color-ink;
+    background-color: $color-hover-tint;
+  }
+
+  @media (max-width: $bp-md) {
+    flex: 0 0 auto;
+    min-height: 40px;
+  }
+}
+
+.milestoneActive {
+  border-color: $color-accent;
+  background-color: $color-accent-soft;
+  color: $color-accent-text;
+
+  &:hover {
+    border-color: $color-accent;
+    background-color: $color-accent-soft;
+    color: $color-accent-text;
+  }
+}
+
+.desktopStage {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+
+  @media (max-width: $bp-md) {
+    display: none;
+  }
+}
+
+.canvasShell {
+  width: 100%;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  background-color: $color-surface;
+  overflow-x: auto;
+}
+
+.canvasFrame {
+  position: relative;
+  width: 100%;
+  min-width: 1030px;
+}
+
+.laneRow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-bottom: 1px solid var(--color-tree-lane-border);
+  pointer-events: none;
+
+  &:last-of-type {
+    border-bottom: 0;
+  }
+}
+
+.laneHeader {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 14.563%;
+  padding: 0.7rem 0.75rem;
+  border-right: 1px solid var(--color-tree-lane-border);
+  display: flex;
+  align-items: center;
+}
+
+.laneTitle {
+  font-size: $text-xs;
+  font-weight: 600;
+  line-height: 1.4;
+  color: $color-ink-secondary;
+  word-break: keep-all;
+}
+
+.edgeSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.edgeHalo {
+  fill: none;
+  stroke: $color-surface;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+.edgePath {
+  fill: none;
+  color: $color-border-strong;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  transition: opacity 0.15s ease, stroke-width 0.15s ease, color 0.15s ease;
+}
+
+.edgeLocked {
+  stroke-dasharray: 3 4;
+  opacity: 0.24;
+}
+
+.edgeDimmed {
+  opacity: 0.25;
+}
+
+.edgeConnected {
+  color: $color-accent;
+  stroke-width: 2.25;
+  opacity: 1;
+}
+
+.edgeDrawOnce {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: skill-edge-draw 320ms ease-out forwards;
+}
+
+@keyframes skill-edge-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.nodeLayer {
+  position: absolute;
+  inset: 0;
+}
+
+.nodeAnchor {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.nodeBtn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: $color-ink;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+
+  &:hover .nodeCircle {
+    border-color: $color-accent;
+  }
+}
+
+.nodeCircle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid $color-border-strong;
+  background-color: $color-surface;
+  color: $color-ink;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.nodeHub .nodeCircle {
+  width: 36px;
+  height: 36px;
+  border-width: 2px;
+  box-shadow: 0 0 0 3px $color-surface, 0 0 0 4px $color-border-strong;
+}
+
+.nodeNew .nodeCircle {
+  border-color: $color-accent;
+  background-color: $color-accent-soft;
+  color: $color-accent-text;
+}
+
+.nodeEvolved .nodeCircle {
+  border-color: $color-accent;
+  box-shadow: 0 0 0 2px $color-surface, 0 0 0 3.5px $color-accent;
+  color: $color-accent-text;
+}
+
+.nodeHasEvolution .nodeCircle {
+  border-color: $color-accent-border;
+  box-shadow: 0 0 0 2px $color-surface, 0 0 0 3px $color-accent-border;
+}
+
+.nodeLocked {
+  opacity: 0.38;
+
+  .nodeCircle {
+    border-style: dashed;
+    background-color: $color-bg;
+    color: $color-ink-muted;
+  }
+}
+
+.nodeDimmed {
+  opacity: 0.28;
+}
+
+.nodeHovered {
+  opacity: 1;
+}
+
+.nodeSelected {
+  opacity: 1;
+
+  .nodeCircle {
+    border-color: $color-accent;
+    background-color: $color-accent-soft;
+    color: $color-accent-text;
+    box-shadow: 0 0 0 3px var(--color-tree-ring);
+  }
+}
+
+.nodeLabel {
+  max-width: 130px;
+  padding: 0 3px;
+  font-size: $text-xs;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  color: $color-ink;
+  background-color: $color-surface;
+  border-radius: 3px;
+  word-break: keep-all;
+}
+
+.detailCard {
+  padding: 1.1rem 1.25rem;
+  border: 1px solid $color-border-strong;
+  border-radius: $radius-md;
+  background-color: $color-surface;
+}
+
+.detailCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid $color-border;
+}
+
+.detailCardEyebrow {
+  font-size: $text-xs;
+  font-weight: 700;
+  color: $color-ink-muted;
+}
+
+.detailCloseBtn {
+  min-height: 30px;
+  padding: 0 0.7rem;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+  background-color: transparent;
+  color: $color-ink-secondary;
+  font-size: $text-xs;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    color: $color-ink;
+    border-color: $color-border-strong;
+    background-color: $color-hover-tint;
+  }
+}
+
+.detailTop {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  margin-bottom: 0.7rem;
+}
+
+.detailIconWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: $radius-sm;
+  border: 1px solid $color-border;
+  background-color: $color-surface-elevated;
+  color: $color-accent-text;
+  flex-shrink: 0;
+}
+
+.detailHeading {
+  min-width: 0;
+}
+
+.detailName {
+  margin: 0;
+  font-size: $text-body;
+  font-weight: 700;
+  color: $color-ink;
+  line-height: 1.4;
+}
+
+.detailBadges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.65rem;
+  margin-top: 0.25rem;
+}
+
+.detailCategory,
+.detailState {
+  font-size: $text-xs;
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+  border: 1px solid $color-border;
+  background-color: $color-surface-elevated;
+  color: $color-ink-secondary;
+}
+
+.detailState[data-state="new"],
+.detailState[data-state="evolved"] {
+  border-color: $color-accent-border;
+  background-color: $color-accent-soft;
+  color: $color-accent-text;
+}
+
+.detailPeriod {
+  font-size: $text-xs;
+  color: $color-ink-muted;
+  font-variant-numeric: tabular-nums;
+}
+
+.detailStory {
+  margin: 0 0 0.85rem;
+  font-size: $text-sm;
+  color: $color-ink-secondary;
+  line-height: $lh-body;
+}
+
+.detailLinksGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid $color-border;
+}
+
+.chipBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.chipBlockLabel {
+  font-size: $text-xs;
+  font-weight: 700;
+  color: $color-ink-muted;
+}
+
+.chipList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.skillChip,
+.careerJumpBtn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 0.18rem 0.6rem;
+  border-radius: $radius-sm;
+  border: 1px solid $color-border;
+  background-color: transparent;
+  color: $color-ink-secondary;
+  font-family: inherit;
+  font-size: $text-xs;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+
+  &:hover {
+    border-color: $color-accent-border;
+    background-color: $color-accent-soft;
+    color: $color-accent-text;
+  }
+}
+
+.careerJumpBtn {
+  border-color: $color-accent-border;
+  color: $color-accent-text;
+  font-weight: 600;
+}
+
+.mobileView {
+  display: none;
+
+  @media (max-width: $bp-md) {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+}
+
+.mobileBranch {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.mobileBranchTitle {
+  margin: 0;
+  font-size: $text-xs;
+  font-weight: 700;
+  color: $color-ink-muted;
+}
+
+.mobileNodeList {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid $color-border;
+}
+
+.mobileNodeBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 48px;
+  padding: 0.65rem 0.45rem;
+  border: 0;
+  border-bottom: 1px solid $color-border;
+  background: transparent;
+  color: $color-ink;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+
+  &:hover {
+    background-color: $color-hover-tint;
+  }
+}
+
+.mobileNodeSelected {
+  background-color: $color-accent-soft;
+
+  .mobileNodeSub {
+    color: $color-ink-secondary;
+  }
+}
+
+.mobileNodeLocked {
+  opacity: 0.45;
+}
+
+.mobileNodeIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid $color-border-strong;
+  background-color: $color-surface;
+  color: $color-accent-text;
+  flex-shrink: 0;
+}
+
+.mobileNodeHasEvolution {
+  border-color: $color-accent;
+  box-shadow: 0 0 0 2px $color-bg, 0 0 0 3px $color-accent-border;
+}
+
+.mobileNodeText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.mobileNodeName {
+  font-size: $text-m-body;
+  font-weight: 600;
+  color: $color-ink;
+  line-height: 1.4;
+}
+
+.mobileNodeSub {
+  font-size: $text-xs;
+  color: $color-ink-muted;
+  font-variant-numeric: tabular-nums;
+}
+
+.sheetBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background-color: rgba(21, 21, 19, 0.5);
+  display: flex;
+  align-items: flex-end;
+}
+
+.bottomSheet {
+  width: 100%;
+  max-height: 82dvh;
+  display: flex;
+  flex-direction: column;
+  border-top-left-radius: $radius-lg;
+  border-top-right-radius: $radius-lg;
+  border-top: 1px solid $color-border-strong;
+  background-color: $color-sheet-bg;
+  backdrop-filter: blur(12px);
+}
+
+.sheetHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid $color-border;
+}
+
+.sheetCloseBtn {
+  min-height: 36px;
+  padding: 0 0.75rem;
+  border: 1px solid $color-border-strong;
+  border-radius: $radius-sm;
+  background-color: $color-surface;
+  color: $color-ink;
+  font-size: $text-xs;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sheetBody {
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.printTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+  line-height: 1.32;
+  margin-top: 0.35rem;
+
+  th,
+  td {
+    border: 1px solid $color-border-strong;
+    padding: 0.22rem 0.45rem;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background-color: $color-surface;
+    font-weight: 700;
+    color: $color-ink;
+  }
+}

@@ -1,0 +1,203 @@
+@use "../../../styles/tokens" as *;
+
+.article {
+  padding-top: 2.25rem;
+  padding-bottom: 2.75rem;
+}
+
+.topNav {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-bottom: 1.75rem;
+  font-size: $text-sm;
+  font-weight: 600;
+}
+
+.backLink {
+  color: $color-ink-secondary;
+
+  &:hover {
+    color: $color-accent-text;
+  }
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 860px) 244px;
+  justify-content: space-between;
+  gap: 3rem;
+  align-items: stretch;
+
+  @media (max-width: $bp-lg) {
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: start;
+  }
+}
+
+.mainColumn {
+  min-width: 0;
+  max-width: 860px;
+
+  @media (max-width: $bp-lg) {
+    max-width: none;
+  }
+}
+
+.header {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid $color-border-strong;
+  margin-bottom: 1.75rem;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  font-size: $text-xs;
+  margin-bottom: 0.65rem;
+}
+
+.category {
+  color: $color-accent-text;
+  font-weight: 700;
+}
+
+.date,
+.readingTime {
+  color: $color-ink-muted;
+  font-variant-numeric: tabular-nums;
+}
+
+.title {
+  margin: 0 0 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+  color: $color-heading-1;
+
+  &::before {
+    content: "h1";
+    content: "h1" / "";
+    font-family: $font-mono;
+    font-size: 0.75rem;
+    font-weight: 500;
+    opacity: 0.72;
+    margin-right: 0.45rem;
+    letter-spacing: 0;
+    vertical-align: middle;
+  }
+
+  @media (max-width: $bp-md) {
+    font-size: 1.375rem;
+  }
+}
+
+.summary {
+  margin: 0 0 0.9rem;
+  font-size: $text-body;
+  color: $color-ink-secondary;
+  line-height: $lh-body;
+}
+
+.tagsLine {
+  margin: 0;
+  font-size: $text-xs;
+  color: $color-ink-muted;
+}
+
+.body {
+  font-size: $text-body;
+  line-height: 1.78;
+}
+
+.bottomNav {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid $color-border;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+
+  @media (max-width: $bp-sm) {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+}
+
+.navSlot {
+  min-width: 0;
+}
+
+.navSlotRight {
+  text-align: right;
+
+  @media (max-width: $bp-sm) {
+    text-align: left;
+  }
+}
+
+.navCenter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 0.15rem;
+
+  @media (max-width: $bp-sm) {
+    justify-content: flex-start;
+    padding-top: 0;
+  }
+}
+
+.adjLink {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  color: $color-ink;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: none;
+
+    .adjTitle {
+      color: $color-accent-text;
+    }
+  }
+}
+
+.adjDir {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $color-ink-muted;
+}
+
+.adjTitle {
+  font-size: $text-sm;
+  font-weight: 600;
+  line-height: 1.45;
+  color: $color-ink;
+  transition: color 0.15s ease;
+}
+
+.listLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 0.75rem;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $color-ink-secondary;
+  white-space: nowrap;
+
+  &:hover {
+    color: $color-ink;
+    border-color: $color-border-strong;
+    background-color: $color-hover-tint;
+    text-decoration: none;
+  }
+}

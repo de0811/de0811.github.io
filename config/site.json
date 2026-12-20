@@ -1,0 +1,11 @@
+{
+  "siteUrl": "https://de0811.github.io",
+  "pdfDownloadFilename": "Dongmin_Seo_Resume.pdf",
+  "blogTitleSuffix": "Engineering Blog",
+  "copyrightYear": "2026",
+  "routes": {
+    "home": "/",
+    "resume": "/resume/",
+    "blog": "/blog/"
+  }
+}

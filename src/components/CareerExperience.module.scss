@@ -1,0 +1,653 @@
+@use "../styles/tokens" as *;
+
+@mixin inline-highlight-strong {
+  strong {
+    color: $color-highlight-ink;
+    font-weight: 700;
+    background-color: $color-highlight-bg;
+    padding: 0.04em 0.3em;
+    border-radius: 4px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+
+    code {
+      color: $color-inline-code-ink;
+      background-color: $color-inline-code-bg;
+      border: 1px solid $color-inline-code-border;
+      padding: 0.04em 0.3em;
+    }
+  }
+}
+
+.section {
+  margin-top: 5.5rem;
+  padding-top: 1.75rem;
+  border-top: 2px solid $color-border-strong;
+
+  @media (max-width: $bp-md) {
+    margin-top: 3.75rem;
+    padding-top: 1.35rem;
+  }
+
+  @media print {
+    margin-top: 0.95rem;
+    padding-top: 0.45rem;
+    border-top-width: 1.5px;
+  }
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0;
+  border-bottom: 0;
+  margin-bottom: 1.5rem;
+
+  @media print {
+    margin-bottom: 0.45rem;
+  }
+}
+
+.sectionNum {
+  color: $color-accent-text;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  margin-right: 0.5rem;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: $lh-heading;
+  letter-spacing: -0.025em;
+  color: $color-ink;
+
+  @media (max-width: $bp-md) {
+    font-size: $text-m-h2;
+  }
+
+  @media print {
+    font-size: 1.15rem;
+  }
+}
+
+.expandAllBtn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 0.7rem;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+  background-color: transparent;
+  color: $color-ink-secondary;
+  font-size: $text-xs;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+
+  &:hover {
+    color: $color-ink;
+    border-color: $color-border-strong;
+    background-color: $color-hover-tint;
+  }
+}
+
+.careerList {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+
+  @media print {
+    gap: 0.85rem;
+  }
+}
+
+.careerRow {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 2.25rem;
+  padding-bottom: 3rem;
+  border-bottom: 2px solid $color-border-strong;
+
+  &:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  @media (max-width: $bp-md) {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  @media print {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+    padding-bottom: 0.6rem;
+    border-bottom-width: 1.5px;
+  }
+}
+
+.metaColumn {
+  min-width: 0;
+}
+
+.metaSticky {
+  position: sticky;
+  top: calc(#{$header-height} + 1.5rem);
+
+  &::before {
+    content: "";
+    display: block;
+    width: 28px;
+    height: 3px;
+    background-color: $color-accent;
+    margin-bottom: 0.65rem;
+    border-radius: 2px;
+  }
+
+  @media (max-width: $bp-md) {
+    position: static;
+  }
+
+  @media print {
+    position: relative;
+    top: auto;
+    padding-top: 0.45rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.15rem 0.85rem;
+
+    &::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 22px;
+      height: 2.5px;
+      margin-bottom: 0;
+      flex-basis: auto;
+      max-width: none;
+    }
+  }
+}
+
+.companyName {
+  margin: 0;
+  font-size: $text-h3;
+  font-weight: 700;
+  line-height: $lh-heading;
+  letter-spacing: -0.02em;
+  color: $color-ink;
+}
+
+.department {
+  margin: 0.25rem 0 0;
+  font-size: $text-sm;
+  color: $color-ink-muted;
+}
+
+.totalPeriod {
+  margin: 0.35rem 0 0;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $color-ink-secondary;
+  font-variant-numeric: tabular-nums;
+}
+
+.phaseNav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 1.15rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid $color-border;
+}
+
+.phaseAnchor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.3rem 0.45rem;
+  margin: 0 -0.45rem;
+  border-radius: $radius-sm;
+  color: $color-ink-secondary;
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    background-color: $color-hover-tint;
+    color: $color-ink;
+    text-decoration: none;
+  }
+}
+
+.phaseAnchorRole {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $color-ink;
+  line-height: 1.4;
+}
+
+.phaseAnchorPeriod {
+  font-size: $text-xs;
+  color: $color-ink-muted;
+  font-variant-numeric: tabular-nums;
+}
+
+.contentColumn {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+
+  @media print {
+    gap: 0.65rem;
+  }
+}
+
+.phaseSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  @media print {
+    gap: 0.35rem;
+  }
+}
+
+.phaseHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+}
+
+.phaseRole {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: $color-ink;
+}
+
+.supportingRole {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: $color-ink;
+}
+
+.phasePeriod {
+  font-size: $text-xs;
+  color: $color-ink-muted;
+  font-variant-numeric: tabular-nums;
+}
+
+.phaseSummary {
+  margin: 0;
+  font-size: $text-sm;
+  color: $color-ink-secondary;
+  line-height: 1.75;
+
+  @media print {
+    line-height: 1.38;
+  }
+}
+
+.phaseStack {
+  margin: 0;
+  font-size: $text-xs;
+  color: $color-ink-muted;
+  line-height: 1.55;
+}
+
+.projectList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 0.5rem;
+
+  @media print {
+    gap: 0.6rem;
+    margin-top: 0.2rem;
+  }
+}
+
+.projectBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  padding: 1.5rem 1.75rem;
+
+  @media (max-width: $bp-sm) {
+    padding: 1.1rem 1rem;
+  }
+
+  @media print {
+    padding: 0.55rem 0.7rem;
+    gap: 0.25rem;
+  }
+}
+
+.projectHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  border-left: 3px solid $color-accent;
+  padding-left: 0.85rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid $color-border;
+
+  @media print {
+    padding-left: 0.55rem;
+    padding-bottom: 0.25rem;
+  }
+}
+
+.projectTitle {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: $color-ink;
+  letter-spacing: -0.015em;
+}
+
+.projectPeriod {
+  font-size: $text-xs;
+  color: $color-ink-muted;
+  font-variant-numeric: tabular-nums;
+}
+
+.projectMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+  color: $color-ink-muted;
+  line-height: 1.55;
+
+  p {
+    margin: 0;
+  }
+
+  @media print {
+    font-size: 0.8rem;
+    line-height: 1.38;
+  }
+}
+
+.metaKey {
+  font-size: $text-xs;
+  font-weight: 700;
+  color: $color-ink;
+  margin-right: 0.35rem;
+}
+
+.itemList {
+  display: flex;
+  flex-direction: column;
+}
+
+.itemRow {
+  padding: 1rem 0.5rem;
+  margin: 0 -0.5rem;
+  border-bottom: 1px solid $color-border;
+  border-radius: $radius-sm;
+  transition: background-color 0.15s ease;
+
+  &:last-child {
+    border-bottom: 0;
+    padding-bottom: 0.25rem;
+  }
+
+  &:hover {
+    background-color: $color-hover-tint;
+  }
+
+  @media print {
+    padding: 0.35rem 0;
+    margin: 0;
+    border-radius: 0;
+
+    &:hover {
+      background-color: transparent;
+    }
+  }
+}
+
+.itemTopRow {
+  display: flex;
+  align-items: flex-start;
+}
+
+.itemTrigger {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.itemHeadingGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.65rem;
+  min-width: 0;
+}
+
+.itemTitle {
+  font-size: $text-body;
+  font-weight: 700;
+  color: $color-ink;
+  line-height: 1.45;
+}
+
+.metricBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.55rem;
+  border-radius: $radius-sm;
+  border: 1px solid $color-accent-border;
+  background-color: $color-accent-soft;
+  color: $color-accent-text;
+  font-size: $text-xs;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+}
+
+.toggleHint {
+  flex-shrink: 0;
+  font-size: $text-xs;
+  color: $color-ink-muted;
+  padding-top: 0.2rem;
+}
+
+.itemResult {
+  margin: 0.5rem 0 0;
+  font-size: $text-sm;
+  color: $color-ink-secondary;
+  line-height: 1.75;
+  @include inline-highlight-strong;
+
+  @media print {
+    margin-top: 0.22rem;
+    font-size: 0.85rem;
+    line-height: 1.38;
+  }
+}
+
+.detailPanel {
+  display: none;
+  margin-top: 0.7rem;
+  padding: 0.85rem 1rem;
+  background-color: $color-surface-elevated;
+  border: 1px solid $color-border;
+  border-left: 3px solid $color-border-strong;
+  border-radius: $radius-sm;
+
+  &[data-open="true"] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  @media print {
+    display: flex !important;
+    flex-direction: column;
+    gap: 0.22rem;
+    margin-top: 0.3rem;
+    padding: 0.32rem 0.55rem;
+  }
+}
+
+.detailLine {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+
+  p {
+    margin: 0;
+    font-size: $text-sm;
+    color: $color-ink-secondary;
+    line-height: 1.75;
+    @include inline-highlight-strong;
+  }
+
+  @media print {
+    flex-direction: row;
+    gap: 0.45rem;
+
+    p {
+      font-size: 0.83rem;
+      line-height: 1.36;
+    }
+  }
+}
+
+.detailLabel {
+  font-size: $text-xs;
+  font-weight: 700;
+  color: $color-ink;
+  flex-shrink: 0;
+}
+
+.itemFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  margin-top: 0.7rem;
+
+  @media print {
+    margin-top: 0.25rem;
+  }
+}
+
+.itemTags {
+  font-size: $text-xs;
+  color: $color-ink-muted;
+}
+
+.blogLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $color-accent-text;
+  white-space: nowrap;
+
+  &:hover {
+    text-decoration: none;
+
+    .arrow {
+      transform: translate(2px, -2px);
+    }
+  }
+}
+
+.arrow {
+  display: inline-block;
+  transition: transform 0.15s ease;
+}
+
+.supportingPhase {
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  padding: 1.35rem 1.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+
+  @media (max-width: $bp-sm) {
+    padding: 1.1rem 1rem;
+  }
+
+  @media print {
+    padding: 0.45rem 0.65rem;
+    gap: 0.22rem;
+  }
+}
+
+.supportingHighlights {
+  margin: 0.15rem 0 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: $text-sm;
+  color: $color-ink-secondary;
+  line-height: $lh-body;
+
+  li {
+    line-height: 1.75;
+    @include inline-highlight-strong;
+
+    > strong:first-child {
+      background-color: transparent;
+      padding: 0;
+      border-radius: 0;
+      color: $color-ink;
+      font-weight: 700;
+    }
+  }
+
+  @media print {
+    gap: 0.16rem;
+    font-size: 0.84rem;
+    line-height: 1.36;
+
+    li {
+      line-height: 1.36;
+    }
+  }
+}
+
+.backendValue {
+  margin: 0.15rem 0 0;
+  font-size: $text-sm;
+  color: $color-ink-secondary;
+  line-height: 1.75;
+
+  @media print {
+    line-height: 1.38;
+  }
+}

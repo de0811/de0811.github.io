@@ -1,0 +1,453 @@
+@use "themes";
+@use "tokens" as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: $font-sans;
+  font-size: $text-body;
+  color: $color-ink;
+  background-color: $color-bg;
+  line-height: $lh-body;
+  word-break: keep-all;
+}
+
+p strong,
+li strong {
+  color: $color-ink;
+  font-weight: 700;
+}
+
+mark {
+  color: $color-highlight-ink;
+  font-weight: 700;
+  background-color: $color-highlight-bg;
+  padding: 0.04em 0.3em;
+  border-radius: 4px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+[id] {
+  scroll-margin-top: calc(#{$header-height} + 1.25rem);
+}
+
+:focus-visible {
+  outline: 2px solid $color-accent;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+
+  &:focus-visible {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0.55rem 0.95rem;
+    clip: auto;
+    overflow: visible;
+    background-color: $color-surface;
+    color: $color-ink;
+    border: 1px solid $color-accent;
+    border-radius: $radius-sm;
+    font-size: $text-sm;
+    font-weight: 600;
+    text-decoration: none;
+  }
+}
+
+a {
+  color: $color-accent-text;
+  text-decoration: none;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: $color-accent-hover;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+code {
+  font-family: $font-mono;
+  font-size: 0.86em;
+  color: $color-inline-code-ink;
+  background-color: $color-inline-code-bg;
+  border: 1px solid $color-inline-code-border;
+  padding: 0.08em 0.36em;
+  border-radius: 4px;
+}
+
+pre {
+  margin: 0;
+  padding: 1rem 1.15rem;
+  background-color: var(--color-code-bg);
+  color: var(--color-code-ink);
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  overflow-x: auto;
+  font-family: $font-mono;
+  font-size: 0.84rem;
+  line-height: $lh-code;
+
+  code {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    padding: 0;
+    font-size: inherit;
+    border-radius: 0;
+  }
+}
+
+.code-figure {
+  margin: 1.35rem 0;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  background-color: var(--color-code-bg);
+  overflow: hidden;
+
+  pre {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+  }
+}
+
+.code-figure-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem 0.9rem;
+  border-bottom: 1px solid $color-border;
+  background-color: $color-surface;
+}
+
+.code-figure-lang {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $color-ink-muted;
+}
+
+.code-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 26px;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid $color-border;
+  border-radius: 4px;
+  background-color: transparent;
+  color: $color-ink-secondary;
+  font-family: $font-sans;
+  font-size: $text-xs;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+
+  &:hover {
+    color: $color-ink;
+    border-color: $color-border-strong;
+    background-color: $color-hover-tint;
+  }
+
+  &[data-copy-state="copied"] {
+    color: $color-ai-accent;
+    border-color: $color-ai-border;
+  }
+}
+
+.code-figure-ascii {
+  margin: 0;
+  padding: 0;
+
+  pre {
+    font-size: 0.75rem;
+    padding: 0.85rem 1rem;
+  }
+}
+
+.block-mermaid {
+  margin: 1.5rem 0;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  background-color: $color-surface;
+  overflow: hidden;
+
+  .block-mermaid-stage {
+    padding: 1.25rem 1rem;
+    display: block;
+    overflow-x: auto;
+    min-height: 80px;
+
+    svg {
+      display: block;
+      margin: 0 auto;
+      max-width: none;
+      height: auto;
+    }
+  }
+
+  .mermaid-source {
+    margin: 0;
+    border: 0;
+    border-top: 1px solid $color-border;
+    border-radius: 0;
+    font-size: 0.78rem;
+  }
+
+  &[data-mermaid-state="pending"] .block-mermaid-stage {
+    display: none;
+  }
+
+  &[data-mermaid-state="pending"] [data-mermaid-toggle],
+  &[data-mermaid-state="error"] [data-mermaid-toggle] {
+    display: none;
+  }
+
+  &[data-mermaid-state="rendered"] .mermaid-source {
+    display: none;
+  }
+
+  &[data-mermaid-state="rendered"][data-show-source="true"] .mermaid-source {
+    display: block;
+  }
+
+  &[data-mermaid-state="error"] .block-mermaid-stage {
+    display: none;
+  }
+
+  &[data-mermaid-state="error"] .mermaid-source {
+    display: block;
+  }
+}
+
+.container {
+  width: 100%;
+  max-width: $container-max;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+
+  @media (max-width: $bp-sm) {
+    padding: 0 1rem;
+  }
+}
+
+.prose {
+  h2,
+  h3,
+  h4 {
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+
+    &::before {
+      font-family: $font-mono;
+      font-size: 0.75rem;
+      font-weight: 500;
+      opacity: 0.72;
+      margin-right: 0.5rem;
+      letter-spacing: 0;
+      vertical-align: middle;
+    }
+  }
+
+  h2 {
+    font-size: 1.1875rem;
+    color: $color-heading-2;
+    margin: 2.25rem 0 0.85rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid $color-border;
+
+    &::before {
+      content: "h2";
+      content: "h2" / "";
+    }
+  }
+
+  h3 {
+    font-size: 1.0625rem;
+    color: $color-heading-3;
+    margin: 1.65rem 0 0.6rem;
+
+    &::before {
+      content: "h3";
+      content: "h3" / "";
+    }
+  }
+
+  h4 {
+    font-size: 1rem;
+    color: $color-heading-4;
+    margin: 1.35rem 0 0.45rem;
+
+    &::before {
+      content: "h4";
+      content: "h4" / "";
+    }
+  }
+
+  p {
+    margin: 0.55rem 0 0.95rem;
+    color: $color-ink-secondary;
+  }
+
+  ul,
+  ol {
+    margin: 0.5rem 0 1rem;
+    padding-left: 1.3rem;
+  }
+
+  li {
+    margin-bottom: 0.45rem;
+    color: $color-ink-secondary;
+
+    ul {
+      margin-top: 0.35rem;
+      margin-bottom: 0.4rem;
+    }
+  }
+
+  p strong,
+  li strong,
+  td strong,
+  mark {
+    color: $color-highlight-ink;
+    font-weight: 700;
+    background-color: $color-highlight-bg;
+    padding: 0.04em 0.3em;
+    border-radius: 4px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+
+    code {
+      color: $color-inline-code-ink;
+      background-color: $color-inline-code-bg;
+      border: 1px solid $color-inline-code-border;
+      padding: 0.04em 0.3em;
+    }
+  }
+
+  li > strong:first-child {
+    background-color: transparent;
+    padding: 0;
+    border-radius: 0;
+    color: $color-ink;
+    font-weight: 700;
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid $color-border;
+    margin: 2rem 0;
+  }
+
+  blockquote {
+    margin: 1rem 0;
+    padding: 0.45rem 0 0.45rem 1rem;
+    border-left: 1px solid $color-border-strong;
+    background: transparent;
+    color: $color-ink-secondary;
+    border-radius: 0;
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.15rem 0;
+    font-size: $text-sm;
+
+    th,
+    td {
+      border: 1px solid $color-border;
+      padding: 0.6rem 0.8rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: $color-surface;
+      color: $color-ink;
+      font-weight: 600;
+    }
+  }
+}
+
+.print-only {
+  display: none;
+}
+
+.site-footer {
+  margin-top: 4.5rem;
+  padding: 2rem 0 2.5rem;
+  border-top: 1px solid $color-border;
+  color: $color-ink-muted;
+  font-size: $text-sm;
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1.1rem;
+
+    a {
+      color: $color-ink-muted;
+
+      &:hover {
+        color: $color-ink;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

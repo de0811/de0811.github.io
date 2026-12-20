@@ -1,0 +1,29 @@
+{
+  "education": [
+    {
+      "school": "학점은행제 (국가평생교육진흥원)",
+      "major": "컴퓨터공학 전공 (4년제 학사)",
+      "period": "2016.03 ~ 2020.02",
+      "status": "졸업"
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Oracle Certified Professional (OCP) 11g - DBA",
+      "issuer": "Oracle",
+      "date": "2015.03"
+    },
+    {
+      "name": "정보처리기사",
+      "issuer": "한국산업인력공단",
+      "date": "2016.07"
+    }
+  ],
+  "training": [
+    {
+      "name": "국제해킹 보안교육센터 (i2sec) 정보보안 과정",
+      "period": "2016.06 ~ 2016.11",
+      "summary": "웹·네트워크·시스템/컴퓨터 구조·모바일·무선·개인정보보안, 리버싱 및 모의해킹 전반 수료"
+    }
+  ]
+}

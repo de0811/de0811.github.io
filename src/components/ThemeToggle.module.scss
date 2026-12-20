@@ -1,0 +1,54 @@
+@use "../styles/tokens" as *;
+
+.group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: $radius-sm;
+  border: 1px solid $color-border;
+  background-color: $color-surface-elevated;
+  flex-shrink: 0;
+}
+
+.button,
+.placeholder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: calc(#{$radius-sm} - 2px);
+}
+
+.placeholder {
+  pointer-events: none;
+}
+
+.button {
+  background: transparent;
+  color: $color-ink-muted;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    color: $color-ink;
+    background-color: var(--color-hover-tint, rgba(15, 23, 42, 0.035));
+  }
+}
+
+.active {
+  background-color: $color-surface;
+  color: $color-ink;
+  border-color: $color-border;
+}
+
+@media (max-width: $bp-md) {
+  .button,
+  .placeholder {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

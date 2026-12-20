@@ -1,0 +1,129 @@
+@use "../styles/tokens" as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: $header-height;
+  background-color: $color-header-bg;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid $color-border;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  gap: 0.75rem;
+  white-space: nowrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  color: $color-ink;
+  flex-shrink: 0;
+
+  &:hover {
+    text-decoration: none;
+    color: $color-ink;
+  }
+}
+
+.brandName {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.brandRole {
+  font-size: $text-xs;
+  color: $color-ink-muted;
+
+  @media (max-width: $bp-lg) {
+    display: none;
+  }
+}
+
+.rightCluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-shrink: 0;
+
+  @media (max-width: $bp-sm) {
+    gap: 0.45rem;
+  }
+}
+
+.nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.95rem;
+
+  @media (max-width: $bp-sm) {
+    gap: 0.55rem;
+  }
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 0.1rem;
+  font-size: $text-sm;
+  font-weight: 500;
+  color: $color-ink-secondary;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    color: $color-ink;
+    text-decoration: none;
+  }
+
+  @media (max-width: $bp-sm) {
+    font-size: $text-m-sm;
+  }
+}
+
+.active {
+  color: $color-ink;
+  font-weight: 600;
+  border-bottom-color: $color-accent;
+}
+
+.githubLink {
+  @media (max-width: $bp-sm) {
+    display: none;
+  }
+}
+
+.pdfLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 0 0.6rem;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $color-ink-secondary;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+  background-color: transparent;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+
+  &:hover {
+    color: $color-ink;
+    border-color: $color-border-strong;
+    background-color: $color-hover-tint;
+    text-decoration: none;
+  }
+
+  @media (max-width: $bp-md) {
+    min-height: 36px;
+    padding: 0 0.5rem;
+  }
+}

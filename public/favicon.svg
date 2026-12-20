@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Dongmin Seo">
+  <rect width="32" height="32" rx="7" fill="#111113" />
+  <path
+    d="M6.5 8.5 H10.5 C13.5 8.5 15 10.7 15 14.8 C15 18.9 13.5 21.1 10.5 21.1 H6.5 Z"
+    fill="none"
+    stroke="#f4f4f6"
+    stroke-width="2.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M25 10.6 C24.3 9.2 22.9 8.5 21.1 8.5 C19.1 8.5 17.8 9.6 17.8 11.3 C17.8 13.1 19.2 13.9 21.4 14.5 C23.8 15.1 25.3 16 25.3 18.1 C25.3 20 23.7 21.2 21.3 21.2 C19.3 21.2 17.9 20.3 17.2 18.9"
+    fill="none"
+    stroke="#f4f4f6"
+    stroke-width="2.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <rect x="6.5" y="25" width="19" height="2.4" rx="1.2" fill="#d9a85b" />
+</svg>

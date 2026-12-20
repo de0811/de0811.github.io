@@ -1,0 +1,70 @@
+$color-bg: var(--color-bg);
+$color-surface: var(--color-surface);
+$color-surface-elevated: var(--color-surface-elevated);
+$color-border: var(--color-border);
+$color-border-strong: var(--color-border-strong);
+
+$color-ink: var(--color-ink);
+$color-ink-secondary: var(--color-ink-secondary);
+$color-ink-muted: var(--color-ink-muted);
+
+$color-accent: var(--color-accent);
+$color-accent-text: var(--color-accent-text);
+$color-accent-hover: var(--color-accent-hover);
+$color-accent-contrast: var(--color-accent-contrast);
+$color-accent-soft: var(--color-accent-soft);
+$color-accent-border: var(--color-accent-border);
+
+$color-highlight-bg: var(--color-highlight-bg);
+$color-highlight-ink: var(--color-highlight-ink);
+$color-highlight-border: var(--color-highlight-border);
+
+$color-ai-accent: var(--color-ai-accent);
+$color-ai-surface-accent: var(--color-ai-surface-accent);
+$color-ai-soft: var(--color-ai-soft);
+$color-ai-border: var(--color-ai-border);
+
+$color-hover-tint: var(--color-hover-tint);
+$color-header-bg: var(--color-header-bg);
+$color-sheet-bg: var(--color-sheet-bg);
+$color-code-bg: var(--color-code-bg);
+$color-code-ink: var(--color-code-ink);
+
+$color-heading-1: var(--color-heading-1);
+$color-heading-2: var(--color-heading-2);
+$color-heading-3: var(--color-heading-3);
+$color-heading-4: var(--color-heading-4);
+
+$color-inline-code-ink: var(--color-inline-code-ink);
+$color-inline-code-bg: var(--color-inline-code-bg);
+$color-inline-code-border: var(--color-inline-code-border);
+
+$font-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+$font-mono: "JetBrains Mono", "Pretendard Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+$container-max: 1200px;
+$header-height: 56px;
+
+$radius-sm: 6px;
+$radius-md: 10px;
+$radius-lg: 14px;
+
+$bp-lg: 1024px;
+$bp-md: 768px;
+$bp-sm: 560px;
+
+$text-h1: 2rem;
+$text-h2: 1.375rem;
+$text-h3: 1.125rem;
+$text-body: 1rem;
+$text-sm: 0.9375rem;
+$text-xs: 0.8125rem;
+
+$text-m-h1: 1.625rem;
+$text-m-h2: 1.25rem;
+$text-m-body: 1rem;
+$text-m-sm: 0.875rem;
+
+$lh-heading: 1.25;
+$lh-body: 1.7;
+$lh-code: 1.45;

@@ -1,0 +1,132 @@
+@font-face {
+  font-family: "Pretendard Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 45 920;
+  src: url("/fonts/PretendardVariable.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url("/fonts/JetBrainsMono-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url("/fonts/JetBrainsMono-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@mixin dark-theme-tokens {
+  color-scheme: dark;
+  --color-bg: #111113;
+  --color-surface: #18181c;
+  --color-surface-elevated: #222228;
+  --color-border: #2c2c34;
+  --color-border-strong: #43434f;
+  --color-ink: #f4f4f6;
+  --color-ink-secondary: #a1a1aa;
+  --color-ink-muted: #8b8b95;
+  --color-accent: #d9a85b;
+  --color-accent-text: #e4ba72;
+  --color-accent-hover: #f0cd8b;
+  --color-accent-contrast: #111113;
+  --color-accent-soft: rgba(217, 168, 91, 0.14);
+  --color-accent-border: rgba(217, 168, 91, 0.34);
+  --color-highlight-bg: rgba(217, 168, 91, 0.17);
+  --color-highlight-ink: #ffffff;
+  --color-highlight-border: rgba(217, 168, 91, 0.42);
+  --color-ai-accent: #e4ba72;
+  --color-ai-surface-accent: #d9a85b;
+  --color-ai-soft: rgba(217, 168, 91, 0.14);
+  --color-ai-border: rgba(217, 168, 91, 0.34);
+  --color-hover-tint: rgba(244, 244, 246, 0.045);
+  --color-header-bg: rgba(17, 17, 19, 0.88);
+  --color-sheet-bg: rgba(24, 24, 28, 0.96);
+  --color-code-bg: #18181c;
+  --color-code-ink: #f4f4f6;
+  --color-tree-lane-border: rgba(244, 244, 246, 0.12);
+  --color-tree-ring: rgba(217, 168, 91, 0.28);
+  --color-heading-1: #cf6a60;
+  --color-heading-2: #cf6a60;
+  --color-heading-3: #d9a85b;
+  --color-heading-4: #8ab4a0;
+  --color-inline-code-ink: #86c5da;
+  --color-inline-code-bg: #1a2428;
+  --color-inline-code-border: rgba(134, 197, 218, 0.24);
+}
+
+:root {
+  color-scheme: light dark;
+  --color-bg: #faf9f6;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #f2f0ea;
+  --color-border: #dcd8ce;
+  --color-border-strong: #18181b;
+  --color-ink: #141416;
+  --color-ink-secondary: #4a4a54;
+  --color-ink-muted: #676771;
+  --color-accent: #9a6715;
+  --color-accent-text: #85560e;
+  --color-accent-hover: #6b4308;
+  --color-accent-contrast: #ffffff;
+  --color-accent-soft: rgba(154, 103, 21, 0.10);
+  --color-accent-border: rgba(154, 103, 21, 0.30);
+  --color-highlight-bg: rgba(217, 168, 91, 0.22);
+  --color-highlight-ink: #111113;
+  --color-highlight-border: rgba(154, 103, 21, 0.36);
+  --color-ai-accent: #85560e;
+  --color-ai-surface-accent: #9a6715;
+  --color-ai-soft: rgba(154, 103, 21, 0.10);
+  --color-ai-border: rgba(154, 103, 21, 0.30);
+  --color-hover-tint: rgba(20, 20, 22, 0.035);
+  --color-header-bg: rgba(250, 249, 246, 0.88);
+  --color-sheet-bg: rgba(255, 255, 255, 0.96);
+  --color-code-bg: #f2f0ea;
+  --color-code-ink: #141416;
+  --color-tree-lane-border: rgba(20, 20, 22, 0.12);
+  --color-tree-ring: rgba(154, 103, 21, 0.24);
+  --color-heading-1: #9e352d;
+  --color-heading-2: #9e352d;
+  --color-heading-3: #8a5a10;
+  --color-heading-4: #2f6b55;
+  --color-inline-code-ink: #0f5c6e;
+  --color-inline-code-bg: #eef5f7;
+  --color-inline-code-border: rgba(15, 92, 110, 0.22);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  @include dark-theme-tokens;
+}
+
+.shiki,
+.shiki span {
+  color: var(--shiki-light);
+}
+
+:root[data-theme="dark"] .shiki,
+:root[data-theme="dark"] .shiki span {
+  color: var(--shiki-dark);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    @include dark-theme-tokens;
+  }
+
+  :root:not([data-theme="light"]) .shiki,
+  :root:not([data-theme="light"]) .shiki span {
+    color: var(--shiki-dark);
+  }
+}

@@ -1,0 +1,152 @@
+@use "../styles/tokens" as *;
+
+.wrapper {
+  padding-top: 2.75rem;
+  padding-bottom: 2.5rem;
+
+  @media (max-width: $bp-md) {
+    padding-top: 1.75rem;
+  }
+}
+
+.header {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid $color-border-strong;
+  margin-bottom: 0.75rem;
+}
+
+.title {
+  margin: 0;
+  font-size: $text-h1;
+  font-weight: 800;
+  line-height: $lh-heading;
+  letter-spacing: -0.03em;
+  color: $color-ink;
+
+  @media (max-width: $bp-md) {
+    font-size: $text-m-h1;
+  }
+}
+
+.subtitle {
+  margin: 0.65rem 0 1.35rem;
+  font-size: $text-body;
+  color: $color-ink-secondary;
+  line-height: $lh-body;
+}
+
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.filterBtn {
+  min-height: 36px;
+  padding: 0 0.85rem;
+  border-radius: $radius-sm;
+  border: 1px solid $color-border;
+  background-color: transparent;
+  color: $color-ink-secondary;
+  font-size: $text-sm;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+
+  &:hover {
+    border-color: $color-border-strong;
+    color: $color-ink;
+    background-color: $color-hover-tint;
+  }
+}
+
+.filterActive {
+  border-color: $color-accent;
+  background-color: $color-accent-soft;
+  color: $color-accent-text;
+
+  &:hover {
+    border-color: $color-accent;
+    background-color: $color-accent-soft;
+    color: $color-accent-text;
+  }
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.45rem 0.75rem;
+  margin: 0 -0.75rem;
+  border-bottom: 1px solid $color-border;
+  border-radius: $radius-sm;
+  color: $color-ink;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background-color: $color-hover-tint;
+    text-decoration: none;
+
+    .arrow {
+      transform: translate(2px, -2px);
+    }
+  }
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  font-size: $text-xs;
+}
+
+.category {
+  color: $color-accent-text;
+  font-weight: 700;
+}
+
+.date,
+.readingTime {
+  color: $color-ink-muted;
+  font-variant-numeric: tabular-nums;
+}
+
+.titleRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.postTitle {
+  margin: 0;
+  font-size: $text-h3;
+  font-weight: 700;
+  color: $color-ink;
+  line-height: 1.4;
+}
+
+.arrow {
+  flex-shrink: 0;
+  color: $color-ink-muted;
+  transition: transform 0.15s ease;
+}
+
+.summary {
+  margin: 0;
+  font-size: $text-sm;
+  color: $color-ink-secondary;
+  line-height: $lh-body;
+}
+
+.tagsLine {
+  margin: 0.2rem 0 0;
+  font-size: $text-xs;
+  color: $color-ink-muted;
+}
