@@ -7,7 +7,7 @@ careerStart: "2012-02"
 backendStart: "2021-08"
 location: "Seoul, South Korea"
 contacts:
-  email: "de0811@naver.com"
+  email: "dmseo.dev@gmail.com"
   github: "https://github.com/de0811"
   blog: "https://de0811.github.io/blog/"
 pdfDownloadPath: "/resume.pdf"
